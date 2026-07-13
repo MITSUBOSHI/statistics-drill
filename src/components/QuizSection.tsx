@@ -75,6 +75,17 @@ export default function QuizSection() {
             <div role="status" aria-live="polite" className={selected === quiz.answerIndex ? "feedback success" : "feedback"}>
               <strong>{selected === quiz.answerIndex ? "正解！" : "もう一度考えてみよう"}</strong>
               <p>{quiz.explanation}</p>
+              <div className="term-guide">
+                <strong>用語の解説</strong>
+                <dl>
+                  {quiz.terms.map(({ term, definition }) => (
+                    <div key={term}>
+                      <dt>{term}</dt>
+                      <dd>{definition}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             </div>
           )}
         </div>

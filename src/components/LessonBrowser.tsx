@@ -137,6 +137,17 @@ export default function LessonBrowser({ units, initialUnit = 0 }: LessonBrowserP
               >
                 <strong>{answer === lesson.answer ? "正解です" : "答えを見直しましょう"}</strong>
                 <p>{lesson.explanation}</p>
+                <div className="term-guide">
+                  <strong>用語の解説</strong>
+                  <dl>
+                    {lesson.terms.map(({ term, definition }) => (
+                      <div key={term}>
+                        <dt>{term}</dt>
+                        <dd>{definition}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
               </div>
             )}
           </div>

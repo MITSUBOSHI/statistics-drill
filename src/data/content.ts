@@ -3,6 +3,7 @@ export type Quiz = {
   options: string[];
   answerIndex: number;
   explanation: string;
+  terms: { term: string; definition: string }[];
 };
 
 export const quiz: Quiz = {
@@ -10,6 +11,11 @@ export const quiz: Quiz = {
   options: ["期待値は μ のまま、標準誤差が小さくなる", "期待値も標準誤差も大きくなる", "期待値が必ず0に近づく", "分布の形が必ず一様になる"],
   answerIndex: 0,
   explanation: "この前提では E[x̄]=μ、SE(x̄)=σ/√n です。したがって n が増えても期待値は μ のまま、標準誤差は小さくなります。",
+  terms: [
+    { term: "母集団・標本", definition: "母集団は調べたい対象全体、標本はそこから実際に取り出して観測する一部です。" },
+    { term: "標本平均の標本分布", definition: "同じ大きさの標本を何度も取り、それぞれの標本平均を並べたときにできる確率分布です。" },
+    { term: "標準誤差", definition: "標本を取り直すたびに推定量がどの程度ばらつくかを表す標準偏差です。" },
+  ],
 };
 
 export type RoadmapStep = {
